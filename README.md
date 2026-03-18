@@ -1,0 +1,2 @@
+# mydiary
+record my life
