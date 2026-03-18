@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .welcome-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .welcome-container h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        .welcome-container p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .username {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .btn-logout {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-2px);
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        
+        .user-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .user-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .user-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-info-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .user-info-value {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .feature-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f0f4ff;
+            border-radius: 8px;
+        }
+        
+        .feature-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .feature-section p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="success-icon">✓</div>
+        <h1>登录成功！</h1>
+        <p>欢迎回来，</p>
+        <p class="username" th:text="${username}"></p>
+        
+        <div class="user-info">
+            <div class="user-info-item">
+                <span class="user-info-label">用户名：</span>
+                <span class="user-info-value" th:text="${username}"></span>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">用户ID：</span>
+                <span class="user-info-value" th:text="${session.userId}"></span>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">角色：</span>
+                <span class="user-info-value" th:text="${session.role}"></span>
+            </div>
+        </div>
+        
+        <div class="feature-section">
+            <h3>🎯 页面推荐功能（即将上线）</h3>
+            <p>基于您的偏好设置，我们将为您推荐个性化的内容。您可以通过用户偏好设置来定制您的推荐内容。</p>
+        </div>
+        
+        <div class="btn-group">
+            <a href="#" class="btn btn-primary" onclick="alert('用户偏好设置功能开发中...')">偏好设置</a>
+            <a href="/logout" class="btn btn-secondary">退出登录</a>
+        </div>
+    </div>
+</body>
+</html>
